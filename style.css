@@ -1,0 +1,136 @@
+body{
+  background:linear-gradient(135deg,#f5e6ff,#ffe6f0);
+  font-family: 'Dancing Script', cursive;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* Wrapper */
+
+.envelope-wrapper{
+  position:relative;
+}
+
+/* Envelope */
+
+#envelope{
+  position:relative;
+  width:320px;
+  height:200px;
+  background:#ff6b81;
+  border-radius:10px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  cursor:pointer;
+  transition:0.5s;
+}
+
+/* Flap */
+
+.flap{
+  position:absolute;
+  top:0;
+  width:0;
+  height:0;
+  border-left:160px solid transparent;
+  border-right:160px solid transparent;
+  border-top:110px solid #ff4d6d;
+  transform-origin:top;
+  transition:0.5s;
+  z-index:3;
+}
+
+/* Pocket */
+
+.pocket{
+  position:absolute;
+  bottom:0;
+  width:0;
+  height:0;
+  border-left:160px solid #ff8fa3;
+  border-right:160px solid #ff8fa3;
+  border-bottom:100px solid #ff758f;
+}
+
+/* Letter */
+
+.letter{
+  position:absolute;
+  background:white;
+  width:85%;
+  height:85%;
+  left:7.5%;
+  bottom:10px;
+  border-radius:8px;
+  box-shadow:0 5px 25px rgba(0,0,0,0.15);
+  text-align:center;
+  padding-top:20px;
+  transition:0.5s;
+}
+
+/* Text */
+
+.words{
+  margin:10px 0;
+  color:#444;
+}
+
+.line1{
+  font-size:26px;
+  font-weight:bold;
+  color:#ff4d6d;
+}
+
+.line2{
+  font-size:18px;
+}
+
+.line3{
+  font-size:18px;
+}
+
+/* Heart Seal */
+
+#envelope::after{
+  content:"❤";
+  position:absolute;
+  top:80px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:30px;
+  color:white;
+  z-index:5;
+}
+
+/* Open Animation */
+
+.open .flap{
+  transform:rotateX(180deg);
+}
+
+.open .letter{
+  transform:translateY(-120px);
+}
+
+/* Buttons */
+
+.reset{
+  text-align:center;
+  margin-top:30px;
+}
+
+button{
+  padding:10px 20px;
+  margin:5px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff1e4d;
+}
